@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — MTC Beyond the Book
+   Distribution: ~65% white/off-white · 25% navy · 7% gray · 3% gold
+   Spacing uses Tailwind's 4px scale.
+------------------------------------------------------------------- */
+@theme {
+  /* Four-colour system: gold · milk · white · lead grey (رصاصي).
+     Token names are kept stable; every "navy" token is now a grey. */
+  --color-white: #ffffff;
+  --color-milk: #faf6ec;        /* page background */
+  --color-milk-deep: #f2ead7;   /* bands, highlighted surfaces */
+
+  --color-navy: #4b4f55;        /* lead grey — primary actions, headings */
+  --color-navy-700: #5d6168;
+  --color-navy-deep: #3b3e43;
+  --color-navy-50: #efece4;
+
+  --color-gold: #c5ab00;        /* MTC gold */
+  --color-gold-ink: #866f00;    /* gold for text on light backgrounds (AA) */
+  --color-gold-soft: #e9d98a;
+  --color-gold-50: #fbf4d9;
+
+  --color-paper: #faf6ec;
+  --color-ink: #2f3236;
+  --color-muted: #676b71;
+  --color-subtle: #9a9ca0;
+  --color-line: #e9e2d2;
+  --color-line-strong: #d8cfba;
+
+  /* Status stays inside the palette: success = gold, warning = deep gold.
+     Red is kept only for errors and destructive actions (accessibility). */
+  --color-success: #866f00;
+  --color-success-50: #fbf4d9;
+  --color-warning: #8a6a12;
+  --color-warning-50: #f6ecd2;
+  --color-danger: #a8322b;
+  --color-danger-50: #f8e9e6;
+  --color-crest-blue: #4b4f55;
+
+  /* Type scale (1.2 ratio, rounded) — the only sizes used in the app. */
+  --text-xs: 0.75rem;   --text-xs--line-height: 1.7;     /* 12 caption */
+  --text-sm: 0.875rem;  --text-sm--line-height: 1.75;    /* 14 small / UI */
+  --text-base: 1rem;    --text-base--line-height: 1.8;   /* 16 body */
+  --text-lg: 1.125rem;  --text-lg--line-height: 1.7;     /* 18 lead / card title */
+  --text-xl: 1.375rem;  --text-xl--line-height: 1.5;     /* 22 section title */
+  --text-2xl: 1.75rem;  --text-2xl--line-height: 1.4;    /* 28 page title */
+  --text-3xl: 2.5rem;   --text-3xl--line-height: 1.25;   /* 40 display */
+  --text-4xl: 3.5rem;   --text-4xl--line-height: 1.15;   /* 56 hero */
+
+  /* Calibri ships with Windows/Office on college machines (covers Arabic + Latin).
+     Devices without it (phones, macOS) fall back to Noto Sans Arabic, downloaded only when needed. */
+  --font-sans: Calibri, "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-latin: Calibri, "Segoe UI", "Noto Sans Arabic", sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --shadow-soft: 0 1px 2px rgb(27 30 34 / 0.04), 0 1px 1px rgb(27 30 34 / 0.03);
+  --shadow-pop: 0 0 0 1px rgb(27 30 34 / 0.06), 0 12px 32px -8px rgb(27 30 34 / 0.22);
+
+  /* Motion: strong ease-out for anything entering or responding to the user; never ease-in. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-fade-in: fade-in 160ms var(--ease-out);
+  --animate-slide-up: slide-up 220ms var(--ease-out);
+  --animate-pop-in: pop-in 200ms var(--ease-out);
+  --animate-drawer-in: drawer-in 320ms var(--ease-drawer);
+  --animate-page-in: page-in 240ms var(--ease-out);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+/* Dialogs grow from 96%, never from zero. */
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+/* RTL drawer enters from the right (inline-start). */
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  /* Arabic is cursive: letter-spacing breaks the joins. Only Latin may be tracked. */
+  :lang(ar) { letter-spacing: 0; }
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-navy-deep);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .num, .latin {
+    font-family: var(--font-latin);
+    font-feature-settings: "tnum";
+  }
+}
+
+/* Tactile press feedback for real buttons (pointer devices only; no effect on keyboard use). */
+@layer components {
+  .press {
+    transition-property: color, background-color, border-color, box-shadow, transform, filter;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .press:active:not(:disabled) { transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .press:active:not(:disabled) { transform: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  /* Certificate prints alone on one landscape A4 sheet. */
+  @page { size: A4 landscape; margin: 0; }
+  body:has(.certificate) main > div { max-width: none; padding: 0 !important; animation: none; }
+  body:has(.certificate) .certificate { max-width: none; width: 297mm; height: 210mm; aspect-ratio: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
