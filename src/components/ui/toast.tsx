@@ -22,8 +22,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div key={t.id} className={cx(
             'pointer-events-auto flex w-full max-w-sm animate-slide-up items-start ring-1 ring-white/10 gap-3 rounded-lg bg-navy-deep px-4 py-3 text-sm text-white shadow-pop')}>
             {t.kind === 'success'
-              ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-              : <AlertCircle className="mt-0.5 size-4 shrink-0 text-gold-soft" aria-hidden />}
+              ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+              : <AlertCircle className="mt-0.5 size-4 shrink-0 text-brand-soft" aria-hidden />}
             <p className="flex-1 leading-6">{t.message}</p>
             <button onClick={() => setItems((x) => x.filter((y) => y.id !== t.id))} aria-label="إغلاق" className="text-white/60 hover:text-white">
               <X className="size-4" />

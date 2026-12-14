@@ -43,7 +43,7 @@ export default function Notifications() {
           {items.map((n) => {
             const body = (
               <div className="flex gap-3 px-4 py-4">
-                <span className={cx('mt-2 size-2 shrink-0 rounded-full', n.read_at ? 'bg-transparent' : 'bg-gold')} aria-label={n.read_at ? undefined : 'غير مقروء'} />
+                <span className={cx('mt-2 size-2 shrink-0 rounded-full', n.read_at ? 'bg-transparent' : 'bg-brand')} aria-label={n.read_at ? undefined : 'غير مقروء'} />
                 <div className="min-w-0 flex-1">
                   <p className={cx('text-sm', !n.read_at && 'font-semibold')}>{n.title}</p>
                   {n.body && <p className="mt-0.5 text-sm text-muted">{n.body}</p>}

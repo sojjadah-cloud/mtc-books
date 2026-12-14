@@ -10,14 +10,14 @@ import { EmptyArt, Pattern } from '@/components/Art'
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
 
 /* ---------- Button ---------- */
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'gold'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'brand'
 type Size = 'sm' | 'md' | 'lg'
 const VARIANT: Record<Variant, string> = {
   primary: 'bg-navy text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] hover:bg-navy-700',
   secondary: 'bg-white text-ink border border-line-strong shadow-soft hover:bg-paper',
   ghost: 'text-ink hover:bg-navy-50',
   danger: 'bg-danger text-white hover:brightness-95',
-  gold: 'bg-gold text-navy-deep hover:brightness-105',
+  brand: 'bg-brand text-white hover:bg-brand-ink',
 }
 const SIZE: Record<Size, string> = {
   sm: 'h-8 px-3 text-sm gap-2',
@@ -105,13 +105,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
 const TONE: Record<Tone, string> = {
   neutral: 'bg-paper text-muted ring-line',
   navy: 'bg-navy-50 text-navy ring-navy/10',
-  gold: 'bg-gold-50 text-gold-ink ring-gold/30',
+  brand: 'bg-brand-50 text-brand-ink ring-brand/30',
   success: 'bg-success-50 text-success ring-success/15',
   warning: 'bg-warning-50 text-warning ring-warning/20',
   danger: 'bg-danger-50 text-danger ring-danger/15',
 }
 const DOT: Record<Tone, string> = {
-  neutral: 'bg-subtle', navy: 'bg-navy', gold: 'bg-gold', success: 'bg-success', warning: 'bg-warning', danger: 'bg-danger',
+  neutral: 'bg-subtle', navy: 'bg-navy', brand: 'bg-brand', success: 'bg-success', warning: 'bg-warning', danger: 'bg-danger',
 }
 /** Status always pairs a text label with color (never color alone). */
 export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
@@ -123,9 +123,9 @@ export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: R
   )
 }
 
-export function Progress({ value, label, tone = 'navy' }: { value: number; label?: string; tone?: 'navy' | 'gold' | 'success' }) {
+export function Progress({ value, label, tone = 'navy' }: { value: number; label?: string; tone?: 'navy' | 'brand' | 'success' }) {
   const v = Math.max(0, Math.min(100, value))
-  const color = tone === 'gold' ? 'bg-gold' : tone === 'success' ? 'bg-success' : 'bg-navy'
+  const color = tone === 'brand' ? 'bg-brand' : tone === 'success' ? 'bg-success' : 'bg-navy'
   return (
     <div role="progressbar" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} aria-label={label}
       className="h-1.5 w-full overflow-hidden rounded-full bg-line">
@@ -235,7 +235,7 @@ export function Notice({ tone = 'navy', title, children }: { tone?: Tone; title?
 }
 
 /* ---------- Layout primitives ---------- */
-/** Page title block. With `art`, it becomes a milk banner with the gold lattice and an illustration. */
+/** Page title block. With `art`, it becomes a mist banner with the brand lattice and an illustration. */
 export function PageHeader({ title, description, actions, eyebrow, art }: {
   title: string; description?: string; actions?: ReactNode; eyebrow?: ReactNode; art?: ReactNode
 }) {
@@ -243,15 +243,15 @@ export function PageHeader({ title, description, actions, eyebrow, art }: {
     <div className="relative">
       {eyebrow && <div className="mb-2 text-sm text-muted">{eyebrow}</div>}
       <h1 className="text-2xl font-bold">{title}</h1>
-      <span className="mt-3 block h-0.5 w-10 rounded-full bg-gold" aria-hidden />
+      <span className="mt-3 block h-0.5 w-10 rounded-full bg-brand" aria-hidden />
       {description && <p className="mt-3 max-w-2xl text-sm text-muted">{description}</p>}
       {actions && art && <div className="mt-6 flex flex-wrap gap-2">{actions}</div>}
     </div>
   )
   if (art) {
     return (
-      <header className="relative mb-10 overflow-hidden rounded-xl bg-milk-deep px-6 py-8 sm:px-8">
-        <Pattern opacity={0.22} />
+      <header className="relative mb-10 overflow-hidden rounded-xl border border-line bg-gradient-to-l from-brand-50 via-white to-white px-6 py-8 shadow-soft sm:px-8">
+        <Pattern opacity={0.07} />
         <div className="relative flex items-center justify-between gap-6">
           {body}
           <div className="hidden shrink-0 sm:block">{art}</div>

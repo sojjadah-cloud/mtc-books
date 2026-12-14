@@ -28,11 +28,11 @@ export default function Passport() {
 
       {/* Passport identity strip */}
       <div className="relative mb-10 overflow-hidden rounded-xl bg-navy text-white">
-        <Pattern opacity={0.14} />
+        <Pattern color="#93C5FD" opacity={0.1} />
         <SealArt className="pointer-events-none absolute left-1/2 top-1/2 size-40 -translate-x-1/2 -translate-y-1/2 opacity-20" />
         <div className="relative flex flex-col gap-6 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
           <div>
-            <p className="text-xs text-gold">جواز القراءة الرقمي</p>
+            <p className="text-xs text-brand-soft">جواز القراءة الرقمي</p>
             <p className="mt-2 text-xl font-semibold">{profile?.full_name}</p>
             <p className="mt-1 text-sm text-white/60">
               رقم الجواز <span className="latin text-white/85">{passport.data?.passport_no ?? '—'}</span> · منذ {fmtDate(passport.data?.created_at)}
@@ -51,7 +51,7 @@ export default function Passport() {
             ))}
           </dl>
         </div>
-        <div className="h-px bg-gold/60" aria-hidden />
+        <div className="h-px bg-brand/60" aria-hidden />
       </div>
 
       <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
@@ -112,7 +112,7 @@ export default function Passport() {
                     <span>{c.name_ar}</span>
                     <span className="num text-muted">{fmtNum(done)}/{fmtNum(total)}</span>
                   </div>
-                  <Progress value={pct(done, total)} label={c.name_ar} tone="gold" />
+                  <Progress value={pct(done, total)} label={c.name_ar} tone="brand" />
                 </div>
               )
             })}

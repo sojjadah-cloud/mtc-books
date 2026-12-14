@@ -8,8 +8,8 @@ export function AuthFrame({ title, description, children, footer }: {
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-8rem)] max-w-md flex-col justify-center px-4 py-10">
       <div className="animate-slide-up overflow-hidden rounded-xl border border-line bg-white shadow-soft">
-        <div className="relative flex h-24 items-center justify-center bg-milk-deep">
-          <Pattern opacity={0.28} />
+        <div className="relative flex h-24 items-center justify-center bg-navy">
+          <Pattern color="#93C5FD" opacity={0.14} />
           <SealArt className="relative size-16" />
         </div>
         <div className="p-6 sm:p-8">

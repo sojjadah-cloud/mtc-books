@@ -105,7 +105,7 @@ export default function BookPage() {
             {sub ? (
               <ButtonLink to={`/app/passport/${sub.id}`} variant="secondary">عرض السجل القرائي</ButtonLink>
             ) : finished ? (
-              <ButtonLink to={`/app/passport/new?book=${b.id}`} variant="gold" icon={<PenLine className="size-4" />}>وثّق الكتاب الآن</ButtonLink>
+              <ButtonLink to={`/app/passport/new?book=${b.id}`} variant="brand" icon={<PenLine className="size-4" />}>وثّق الكتاب الآن</ButtonLink>
             ) : (
               <Button variant="secondary" onClick={() => finish.mutate()} loading={finish.isPending} icon={<BookCheck className="size-4" />}>أنهيت القراءة</Button>
             )}

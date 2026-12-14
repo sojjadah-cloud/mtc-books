@@ -71,7 +71,7 @@ export default function SubmissionView() {
           {s.status === 'draft' && <Button variant="ghost" icon={<Trash2 className="size-4" />} onClick={() => setConfirmDelete(true)}>حذف المسودة</Button>}
           {(s.status === 'draft' || s.status === 'revision_required') &&
             <ButtonLink to={`/app/passport/${s.id}/edit`} icon={<PenLine className="size-4" />}>{s.status === 'draft' ? 'متابعة الكتابة' : 'تعديل وإعادة الإرسال'}</ButtonLink>}
-          {s.status === 'approved' && <ButtonLink to={`/app/passport/${s.id}/certificate`} variant="gold" icon={<Award className="size-4" />}>عرض الشهادة</ButtonLink>}
+          {s.status === 'approved' && <ButtonLink to={`/app/passport/${s.id}/certificate`} variant="brand" icon={<Award className="size-4" />}>عرض الشهادة</ButtonLink>}
           {s.status === 'submitted' && <ButtonLink to={`/app/assessment/${s.id}`} icon={<Timer className="size-4" />}>بدء التقييم المعرفي</ButtonLink>}
         </>} />
 
@@ -130,7 +130,7 @@ export default function SubmissionView() {
               <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
                 <span>المحاولة <span className="num">{fmtNum(a.attempt_no)}</span> · {fmtDateTime(a.submitted_at ?? a.started_at)}
                   {a.auto_submitted && <span className="text-xs text-warning"> (أُغلق تلقائياً عند انتهاء الوقت)</span>}</span>
-                {a.status === 'in_progress' ? <Badge tone="gold">جارٍ</Badge>
+                {a.status === 'in_progress' ? <Badge tone="brand">جارٍ</Badge>
                   : a.score != null ? <span className="num font-medium">{fmtNum(Number(a.score))} / {fmtNum(Number(a.max_score))}</span>
                   : <Badge tone="success">مكتمل</Badge>}
               </li>
@@ -140,7 +140,7 @@ export default function SubmissionView() {
       )}
 
       {s.status === 'submitted' && (
-        <div className="mb-10"><Notice tone="gold" title="بقيت خطوة واحدة">أكمل التقييم المعرفي القصير ليدخل سجلّك قائمة التحكيم.</Notice></div>
+        <div className="mb-10"><Notice tone="brand" title="بقيت خطوة واحدة">أكمل التقييم المعرفي القصير ليدخل سجلّك قائمة التحكيم.</Notice></div>
       )}
 
       <Section title="محتوى السجل">

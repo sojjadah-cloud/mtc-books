@@ -54,9 +54,9 @@ export default function Certificate() {
       <article className="certificate relative mx-auto aspect-[1.414/1] w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-line print:rounded-none print:shadow-none print:ring-0"
         aria-label="شهادة إتمام قراءة">
         <Pattern opacity={0.12} />
-        {/* double gold frame */}
-        <div className="absolute inset-3 rounded-lg border-2 border-gold sm:inset-5" aria-hidden />
-        <div className="absolute inset-5 rounded-md border border-gold/50 sm:inset-7" aria-hidden />
+        {/* double brand frame */}
+        <div className="absolute inset-3 rounded-lg border-2 border-brand sm:inset-5" aria-hidden />
+        <div className="absolute inset-5 rounded-md border border-brand/50 sm:inset-7" aria-hidden />
 
         <div className="relative flex h-full flex-col items-center justify-between px-8 py-8 text-center sm:px-16 sm:py-14">
           <div className="flex flex-col items-center">
@@ -66,7 +66,7 @@ export default function Certificate() {
 
           <div className="flex flex-col items-center">
             <h1 className="text-xl font-bold text-navy sm:text-3xl">شهادة إتمام قراءة</h1>
-            <span className="mt-3 block h-0.5 w-16 bg-gold" aria-hidden />
+            <span className="mt-3 block h-0.5 w-16 bg-brand" aria-hidden />
             <p className="mt-4 text-sm text-muted sm:text-base">تشهد المنصة بأن</p>
             <p className="mt-1 text-xl font-bold text-ink sm:text-2xl">{profile?.full_name}</p>
             <p className="mt-3 max-w-xl text-sm leading-7 text-muted sm:text-base sm:leading-8">

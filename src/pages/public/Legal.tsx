@@ -26,7 +26,7 @@ export default function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <h1 className="text-2xl font-bold text-navy">{doc.title}</h1>
-      <p className="mt-3 rounded-md bg-gold-50 px-4 py-2.5 text-sm text-gold-ink">
+      <p className="mt-3 rounded-md bg-brand-50 px-4 py-2.5 text-sm text-brand-ink">
         نص استرشادي أولي؛ يجب اعتماد الصيغة النهائية من الجهة المختصة في الكلية قبل الإطلاق.
       </p>
       <div className="mt-10 space-y-10">

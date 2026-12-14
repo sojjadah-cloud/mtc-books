@@ -3,10 +3,10 @@ import { fmtNum } from '@/lib/format'
 
 export interface WeekPoint { label: string; sent: number; approved: number }
 
-/* Grey = everything sent, gold = approved. Validated pair (CVD ΔE 16.8, contrast ≥ 3:1);
+/* Grey = everything sent, brand = approved. Validated pair (CVD ΔE 16.8, contrast ≥ 3:1);
    grey is deliberately achromatic (four-colour brand), so a legend and a table always accompany it. */
-const SENT = '#6e7279'
-const APPROVED = '#a89000'
+const SENT = '#94a3b8'
+const APPROVED = '#1d4ed8'
 
 /** Grouped weekly bars with hover tooltip, legend and a screen-reader table. */
 export function WeeklyChart({ data }: { data: WeekPoint[] }) {
@@ -30,18 +30,18 @@ export function WeeklyChart({ data }: { data: WeekPoint[] }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="السجلات المرسلة والمعتمدة أسبوعياً خلال آخر ثمانية أسابيع">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={padX} x2={W - padX} y1={y(t)} y2={y(t)} stroke="#e9e2d2" strokeWidth={t === 0 ? 1.5 : 1} />
-            <text x={W - padX} y={y(t) - 4} textAnchor="end" fontSize="10" fill="#9a9ca0" className="num">{fmtNum(t)}</text>
+            <line x1={padX} x2={W - padX} y1={y(t)} y2={y(t)} stroke="#e2e8f0" strokeWidth={t === 0 ? 1.5 : 1} />
+            <text x={W - padX} y={y(t) - 4} textAnchor="end" fontSize="10" fill="#8a96a8" className="num">{fmtNum(t)}</text>
           </g>
         ))}
         {data.map((d, i) => {
           const cx = xOf(i)
           return (
             <g key={d.label} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
-              <rect x={cx - slot / 2} y={padT} width={slot} height={H - padT - padB} fill={hover === i ? '#faf6ec' : 'transparent'} />
+              <rect x={cx - slot / 2} y={padT} width={slot} height={H - padT - padB} fill={hover === i ? '#f4f7fb' : 'transparent'} />
               <Bar x={cx + 1} w={barW} y0={y(0)} y1={y(d.sent)} fill={SENT} />
               <Bar x={cx - 1 - barW} w={barW} y0={y(0)} y1={y(d.approved)} fill={APPROVED} />
-              <text x={cx} y={H - 8} textAnchor="middle" fontSize="10" fill="#676b71">{d.label}</text>
+              <text x={cx} y={H - 8} textAnchor="middle" fontSize="10" fill="#475569">{d.label}</text>
             </g>
           )
         })}

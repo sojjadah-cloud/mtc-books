@@ -79,8 +79,8 @@ export function CommandPalette({ open, onClose, pages, staff }: {
             <li key={r.key} id={r.key} role="option" aria-selected={i === active}>
               {(i === 0 || results[i - 1].group !== r.group) && <p className="px-3 pb-1 pt-2 text-xs text-subtle">{r.group}</p>}
               <button onMouseMove={() => setActive(i)} onClick={() => go(r)}
-                className={cx('flex w-full items-center gap-3 rounded-md px-3 py-2 text-start text-sm', i === active ? 'bg-gold-50 text-ink' : 'text-muted')}>
-                <r.icon className={cx('size-4 shrink-0', i === active && 'text-gold-ink')} />
+                className={cx('flex w-full items-center gap-3 rounded-md px-3 py-2 text-start text-sm', i === active ? 'bg-brand-50 text-ink' : 'text-muted')}>
+                <r.icon className={cx('size-4 shrink-0', i === active && 'text-brand-ink')} />
                 <span className="min-w-0 flex-1 truncate">{r.label}</span>
                 {r.hint && <span className="truncate text-xs text-subtle">{r.hint}</span>}
                 {i === active && <CornerDownLeft className="size-3.5 text-subtle" aria-hidden />}

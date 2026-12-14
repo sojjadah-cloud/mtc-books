@@ -71,7 +71,7 @@ export default function AdminSubmissions() {
           <span>تم تحديد <span className="num font-bold">{fmtNum(selected.size)}</span> سجل</span>
           <div className="flex gap-2">
             <Button size="sm" variant="ghost" className="text-white hover:bg-white/10" onClick={() => setSelected(new Set())}>إلغاء التحديد</Button>
-            <Button size="sm" variant="gold" onClick={() => setAssigning((q.data?.rows ?? []).filter((r) => selected.has(r.id)))}>إسناد المحدد</Button>
+            <Button size="sm" variant="brand" onClick={() => setAssigning((q.data?.rows ?? []).filter((r) => selected.has(r.id)))}>إسناد المحدد</Button>
           </div>
         </div>
       )}

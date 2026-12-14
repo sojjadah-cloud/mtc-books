@@ -27,7 +27,7 @@ export default function Library() {
               <Link to={`/app/library/${c.slug}`} className="group block py-7 transition-colors">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="num text-xs font-medium text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="num text-xs font-medium text-brand-ink">{String(i + 1).padStart(2, '0')}</span>
                     <h2 className="mt-1 text-lg font-semibold group-hover:text-navy">{c.name_ar}</h2>
                     <p className="latin text-xs text-subtle">{c.name_en}</p>
                   </div>

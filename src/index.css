@@ -2,42 +2,40 @@
 
 /* ------------------------------------------------------------------
    Design tokens — MTC Beyond the Book
-   Distribution: ~65% white/off-white · 25% navy · 7% gray · 3% gold
+   Distribution: ~65% white/off-white · 25% navy · 7% gray · 3% brand
    Spacing uses Tailwind's 4px scale.
 ------------------------------------------------------------------- */
 @theme {
-  /* Four-colour system: gold · milk · white · lead grey (رصاصي).
-     Token names are kept stable; every "navy" token is now a grey. */
+  /* Institutional blue system: navy for structure and primary actions,
+     one bright blue for accents and links, cool slate neutrals. */
   --color-white: #ffffff;
-  --color-milk: #faf6ec;        /* page background */
-  --color-milk-deep: #f2ead7;   /* bands, highlighted surfaces */
+  --color-mist: #f4f7fb;        /* page background */
+  --color-mist-deep: #e6edf6;   /* bands, highlighted surfaces */
 
-  --color-navy: #4b4f55;        /* lead grey — primary actions, headings */
-  --color-navy-700: #5d6168;
-  --color-navy-deep: #3b3e43;
-  --color-navy-50: #efece4;
+  --color-navy: #0b2545;        /* primary actions, headings */
+  --color-navy-700: #13315c;
+  --color-navy-deep: #071a33;
+  --color-navy-50: #eaf0f8;
 
-  --color-gold: #c5ab00;        /* MTC gold */
-  --color-gold-ink: #866f00;    /* gold for text on light backgrounds (AA) */
-  --color-gold-soft: #e9d98a;
-  --color-gold-50: #fbf4d9;
+  --color-brand: #1d4ed8;       /* accent blue (white text 6.7:1) */
+  --color-brand-ink: #1e40af;   /* blue for text on light backgrounds */
+  --color-brand-soft: #bfdbfe;
+  --color-brand-50: #eff5ff;
 
-  --color-paper: #faf6ec;
-  --color-ink: #2f3236;
-  --color-muted: #676b71;
-  --color-subtle: #9a9ca0;
-  --color-line: #e9e2d2;
-  --color-line-strong: #d8cfba;
+  --color-paper: #f4f7fb;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-subtle: #8a96a8;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
 
-  /* Status stays inside the palette: success = gold, warning = deep gold.
-     Red is kept only for errors and destructive actions (accessibility). */
-  --color-success: #866f00;
-  --color-success-50: #fbf4d9;
-  --color-warning: #8a6a12;
-  --color-warning-50: #f6ecd2;
-  --color-danger: #a8322b;
-  --color-danger-50: #f8e9e6;
-  --color-crest-blue: #4b4f55;
+  --color-success: #15803d;
+  --color-success-50: #ecfdf3;
+  --color-warning: #b45309;
+  --color-warning-50: #fff7ed;
+  --color-danger: #b91c1c;
+  --color-danger-50: #fef2f2;
+  --color-crest-blue: #0b2545;
 
   /* Type scale (1.2 ratio, rounded) — the only sizes used in the app. */
   --text-xs: 0.75rem;   --text-xs--line-height: 1.7;     /* 12 caption */
@@ -59,8 +57,8 @@
   --radius-lg: 8px;
   --radius-xl: 12px;
 
-  --shadow-soft: 0 1px 2px rgb(27 30 34 / 0.04), 0 1px 1px rgb(27 30 34 / 0.03);
-  --shadow-pop: 0 0 0 1px rgb(27 30 34 / 0.06), 0 12px 32px -8px rgb(27 30 34 / 0.22);
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.04);
+  --shadow-pop: 0 0 0 1px rgb(15 23 42 / 0.06), 0 16px 40px -12px rgb(15 23 42 / 0.25);
 
   /* Motion: strong ease-out for anything entering or responding to the user; never ease-in. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -116,11 +114,11 @@
   /* Arabic is cursive: letter-spacing breaks the joins. Only Latin may be tracked. */
   :lang(ar) { letter-spacing: 0; }
   ::selection {
-    background: var(--color-gold-soft);
+    background: var(--color-brand-soft);
     color: var(--color-navy-deep);
   }
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
     border-radius: 4px;
   }

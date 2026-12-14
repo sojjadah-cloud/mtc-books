@@ -4,7 +4,7 @@ The platform does not invent official information. These items are placeholders 
 
 | Item | Where | Current state |
 |---|---|---|
-| Official MTC logo / crest | `src/components/Logo.tsx`, `public/favicon.svg` | Neutral book monogram in MTC charcoal and gold |
+| Official MTC logo / crest | `src/components/Logo.tsx`, `public/favicon.svg` | Neutral book monogram in navy and blue |
 | Brand typeface | `src/index.css`, `index.html` | Calibri (system font on Windows/Office); falls back to Noto Sans Arabic on phones and macOS. Thmanyah can replace it if the font files and licence are provided |
 | Privacy policy and terms (final wording) | `src/pages/public/Legal.tsx` | Draft text, clearly labelled as draft |
 | Data-retention period | Privacy policy | Says the authority will define it |

@@ -279,7 +279,7 @@ export default function Assessment() {
                 <button key={x.id} onClick={() => setIdx(i)} aria-current={i === idx ? 'step' : undefined}
                   aria-label={`السؤال ${i + 1}${done ? '، مُجاب' : '، دون إجابة'}`}
                   className={cx('press num grid size-8 place-items-center rounded-md text-sm font-semibold ring-1 ring-inset',
-                    i === idx ? 'bg-navy text-white ring-navy' : done ? 'bg-gold-50 text-gold-ink ring-gold/40' : 'bg-white text-muted ring-line')}>
+                    i === idx ? 'bg-navy text-white ring-navy' : done ? 'bg-brand-50 text-brand-ink ring-brand/40' : 'bg-white text-muted ring-line')}>
                   {i + 1}
                 </button>
               )
@@ -287,7 +287,7 @@ export default function Assessment() {
           </nav>
           {idx < state.questions.length - 1
             ? <Button onClick={() => setIdx(idx + 1)}>التالي</Button>
-            : <Button variant="gold" onClick={() => setConfirm(true)}>إنهاء التقييم</Button>}
+            : <Button variant="brand" onClick={() => setConfirm(true)}>إنهاء التقييم</Button>}
         </div>
       </Surface>
 

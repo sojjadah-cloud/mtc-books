@@ -121,16 +121,16 @@ export function AppShell({ portal, roles }: { portal: 'reader' | 'admin' | 'judg
                 <NavLink to={item.to} end={item.end} title={isCollapsed ? item.label : undefined}
                   className={({ isActive }) => cx(
                     'group relative flex h-10 items-center gap-3 rounded-md px-3 text-sm transition-colors duration-150',
-                    isActive ? 'bg-gold-50 text-ink font-medium' : 'text-muted hover:bg-milk hover:text-ink',
+                    isActive ? 'bg-brand-50 text-ink font-medium' : 'text-muted hover:bg-mist hover:text-ink',
                     isCollapsed && 'justify-center px-0',
                   )}>
                   {({ isActive }) => (
                     <>
-                      {isActive && <span className="absolute inset-y-2 start-0 w-0.5 rounded-full bg-gold" aria-hidden />}
-                      <item.icon className={cx('size-[18px] shrink-0', isActive ? 'text-gold-ink' : '')} />
+                      {isActive && <span className="absolute inset-y-2 start-0 w-0.5 rounded-full bg-brand" aria-hidden />}
+                      <item.icon className={cx('size-[18px] shrink-0', isActive ? 'text-brand-ink' : '')} />
                       {!isCollapsed && <span className="truncate">{item.label}</span>}
                       {!isCollapsed && item.icon === Bell && (unread.data ?? 0) > 0 && (
-                        <span className="num ms-auto rounded-sm bg-gold px-1.5 text-xs font-semibold text-navy-deep">{unread.data}</span>
+                        <span className="num ms-auto rounded-sm bg-brand px-1.5 text-xs font-semibold text-white">{unread.data}</span>
                       )}
                     </>
                   )}
@@ -144,7 +144,7 @@ export function AppShell({ portal, roles }: { portal: 'reader' | 'admin' | 'judg
         <div className="mt-auto border-t border-line pt-4">
           <p className="mb-2 px-3 text-xs font-medium text-subtle">التنقل بين البوابات</p>
           {portals.map((p) => (
-            <NavLink key={p.to} to={p.to} className="flex h-9 items-center rounded-md px-3 text-sm text-muted hover:bg-milk hover:text-ink">
+            <NavLink key={p.to} to={p.to} className="flex h-9 items-center rounded-md px-3 text-sm text-muted hover:bg-mist hover:text-ink">
               {p.label}
             </NavLink>
           ))}
@@ -155,7 +155,7 @@ export function AppShell({ portal, roles }: { portal: 'reader' | 'admin' | 'judg
 
   const searchButton = (isCollapsed: boolean) => (
     <button onClick={() => setPaletteOpen(true)} title="بحث سريع (Ctrl+K)"
-      className={cx('press mx-3 mt-4 flex h-10 items-center gap-2 rounded-md bg-milk px-3 text-sm text-muted ring-1 ring-inset ring-line hover:text-ink',
+      className={cx('press mx-3 mt-4 flex h-10 items-center gap-2 rounded-md bg-mist px-3 text-sm text-muted ring-1 ring-inset ring-line hover:text-ink',
         isCollapsed && 'justify-center px-0')}>
       <Search className="size-4 shrink-0" aria-hidden />
       {!isCollapsed && <><span className="flex-1 text-start">بحث سريع</span><kbd className="latin text-xs text-subtle">Ctrl K</kbd></>}
@@ -170,7 +170,7 @@ export function AppShell({ portal, roles }: { portal: 'reader' | 'admin' | 'judg
         {TEXT_SIZES.map((s, i) => (
           <button key={s.key} role="radio" aria-checked={textSize === s.key} title={s.label}
             onClick={() => { setTextSize(s.key); applyTextSize(s.key) }}
-            className={cx('press h-8 rounded-md font-bold ring-1 ring-inset', textSize === s.key ? 'bg-gold-50 text-gold-ink ring-gold/40' : 'text-muted ring-line hover:bg-milk')}
+            className={cx('press h-8 rounded-md font-bold ring-1 ring-inset', textSize === s.key ? 'bg-brand-50 text-brand-ink ring-brand/40' : 'text-muted ring-line hover:bg-mist')}
             style={{ fontSize: `${12 + i * 2}px` }}>
             أ<span className="sr-only">{s.label}</span>
           </button>
@@ -189,7 +189,7 @@ export function AppShell({ portal, roles }: { portal: 'reader' | 'admin' | 'judg
         </div>
       )}
       <button onClick={() => auth.signOut()} title="تسجيل الخروج"
-        className={cx('flex h-9 items-center gap-3 rounded-md px-3 text-sm text-muted hover:bg-milk hover:text-ink',
+        className={cx('flex h-9 items-center gap-3 rounded-md px-3 text-sm text-muted hover:bg-mist hover:text-ink',
           isCollapsed ? 'justify-center px-0 w-10' : 'w-full')}>
         <LogOut className="size-4" />{!isCollapsed && 'تسجيل الخروج'}
       </button>
@@ -209,10 +209,10 @@ export function AppShell({ portal, roles }: { portal: 'reader' | 'admin' | 'judg
           {collapsed ? <Mark /> : <Logo to={auth.home} />}
         </div>
         {searchButton(collapsed)}
-        {!collapsed && <p className="px-6 pt-4 text-xs font-medium text-gold-ink">{PORTAL_LABEL[portal]}</p>}
+        {!collapsed && <p className="px-6 pt-4 text-xs font-medium text-brand-ink">{PORTAL_LABEL[portal]}</p>}
         {nav(collapsed)}
         <button onClick={() => setCollapsed((c) => !c)} aria-label={collapsed ? 'توسيع القائمة' : 'طي القائمة'}
-          className="mx-3 mb-1 flex h-8 items-center justify-center rounded-md text-subtle hover:bg-milk hover:text-ink">
+          className="mx-3 mb-1 flex h-8 items-center justify-center rounded-md text-subtle hover:bg-mist hover:text-ink">
           {collapsed ? <ChevronsLeft className="size-4" /> : <ChevronsRight className="size-4" />}
         </button>
         {userBlock(collapsed)}
@@ -227,7 +227,7 @@ export function AppShell({ portal, roles }: { portal: 'reader' | 'admin' | 'judg
         {notifPath ? (
           <NavLink to={notifPath} className="relative -me-2 rounded-md p-2 text-ink" aria-label="الإشعارات">
             <Bell className="size-5" />
-            {(unread.data ?? 0) > 0 && <span className="absolute end-1.5 top-1.5 size-2 rounded-full bg-gold" />}
+            {(unread.data ?? 0) > 0 && <span className="absolute end-1.5 top-1.5 size-2 rounded-full bg-brand" />}
           </NavLink>
         ) : <span className="w-9" />}
       </header>
@@ -272,11 +272,11 @@ export function AppShell({ portal, roles }: { portal: 'reader' | 'admin' | 'judg
                     isActive ? 'font-bold text-ink' : 'text-muted')}>
                   {({ isActive }) => (
                     <>
-                      {isActive && <span className="absolute inset-x-5 top-0 h-0.5 rounded-full bg-gold" aria-hidden />}
+                      {isActive && <span className="absolute inset-x-5 top-0 h-0.5 rounded-full bg-brand" aria-hidden />}
                       <span className="relative">
-                        <t.icon className={cx('size-5', isActive && 'text-gold-ink')} />
+                        <t.icon className={cx('size-5', isActive && 'text-brand-ink')} />
                         {t.icon === Bell && (unread.data ?? 0) > 0 && (
-                          <span className="absolute -end-1.5 -top-1 size-2 rounded-full bg-gold ring-2 ring-white" aria-label="إشعارات غير مقروءة" />
+                          <span className="absolute -end-1.5 -top-1 size-2 rounded-full bg-brand ring-2 ring-white" aria-label="إشعارات غير مقروءة" />
                         )}
                       </span>
                       {t.label}

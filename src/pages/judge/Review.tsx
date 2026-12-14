@@ -41,7 +41,7 @@ function ChangedText({ before, after }: { before: string; after: string }) {
   return (
     <p className="mt-2 whitespace-pre-line text-base leading-8">
       {diffWords(before, after).map((p, i) => p.kind === 'same' ? <span key={i}>{p.text}</span>
-        : p.kind === 'added' ? <ins key={i} className="rounded-sm bg-gold-50 text-ink no-underline ring-1 ring-gold/30">{p.text}</ins>
+        : p.kind === 'added' ? <ins key={i} className="rounded-sm bg-brand-50 text-ink no-underline ring-1 ring-brand/30">{p.text}</ins>
         : <del key={i} className="text-subtle">{p.text}</del>)}
     </p>
   )
@@ -138,7 +138,7 @@ export default function Review() {
             {s.previous_version && showChanges && (
               <p className="mb-3 text-xs text-muted">
                 مقارنة بالنسخة المرسلة في {fmtDate(s.previous_version.submitted_at)}:
-                <ins className="mx-1 rounded-sm bg-gold-50 px-1 text-ink no-underline ring-1 ring-gold/30">مضاف</ins>
+                <ins className="mx-1 rounded-sm bg-brand-50 px-1 text-ink no-underline ring-1 ring-brand/30">مضاف</ins>
                 <del className="mx-1 text-subtle">محذوف</del>
               </p>
             )}
@@ -150,7 +150,7 @@ export default function Review() {
                   <div key={f.key} className="px-6 py-6">
                     <h3 className="flex items-center gap-2 text-sm font-medium text-muted">
                       {f.label}
-                      {s.previous_version && (changed ? <Badge tone="gold">معدّل</Badge> : <span className="text-xs text-subtle">دون تغيير</span>)}
+                      {s.previous_version && (changed ? <Badge tone="brand">معدّل</Badge> : <span className="text-xs text-subtle">دون تغيير</span>)}
                     </h3>
                     {changed && showChanges
                       ? <ChangedText before={prev!} after={s[f.key]} />
@@ -220,7 +220,7 @@ export default function Review() {
                             <button key={b.label} type="button" title={b.body}
                               onClick={() => setScores((x) => ({ ...x, [c.key]: String(val) }))}
                               className={cx('press flex-1 rounded-md px-1 py-1 text-xs ring-1 ring-inset',
-                                band?.label === b.label ? 'bg-gold-50 font-bold text-gold-ink ring-gold/40' : 'text-muted ring-line hover:bg-milk')}>
+                                band?.label === b.label ? 'bg-brand-50 font-bold text-brand-ink ring-brand/40' : 'text-muted ring-line hover:bg-mist')}>
                               {b.label} <span className="num">{fmtNum(val)}</span>
                             </button>
                           )

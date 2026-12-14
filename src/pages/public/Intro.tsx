@@ -13,9 +13,9 @@ const STEPS = [
 ]
 
 const primary =
-  'press inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-gold px-7 text-base font-bold text-navy-deep hover:brightness-105'
+  'press inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-brand px-7 text-base font-bold text-white hover:bg-brand-ink'
 const secondary =
-  'press inline-flex h-12 items-center justify-center rounded-lg bg-white px-6 text-base font-medium text-ink ring-1 ring-inset ring-line-strong hover:bg-milk'
+  'press inline-flex h-12 items-center justify-center rounded-lg bg-white px-6 text-base font-medium text-ink ring-1 ring-inset ring-line-strong hover:bg-mist'
 
 /** Short intro before sign-in: what the platform is, then straight to the service. */
 export default function Intro() {
@@ -26,8 +26,8 @@ export default function Intro() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-white">
-      <section className="relative overflow-hidden bg-milk">
-        <Pattern opacity={0.18} />
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 via-mist to-white">
+        <Pattern opacity={0.06} />
         <header className="relative mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
           <Logo to="/" />
           {!auth.session && (
@@ -37,7 +37,7 @@ export default function Intro() {
 
         <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.1fr_1fr]">
          <div>
-          <p className="animate-slide-up text-sm font-medium text-gold-ink">الكلية العسكرية التقنية</p>
+          <p className="animate-slide-up text-sm font-medium text-brand-ink">الكلية العسكرية التقنية</p>
           <h1 className="mt-4 max-w-2xl animate-slide-up text-3xl font-bold leading-[1.15] text-navy [animation-delay:40ms] [animation-fill-mode:backwards] sm:text-4xl">
             ما بعد الكتاب
           </h1>
@@ -54,7 +54,7 @@ export default function Intro() {
          </div>
           <HeroArt className="mx-auto w-full max-w-md animate-fade-in" />
         </div>
-        <div className="relative h-1 bg-gold" aria-hidden />
+        <div className="relative h-px bg-line" aria-hidden />
       </section>
 
       <section className="mx-auto w-full max-w-5xl flex-1 px-5 py-16 sm:px-8 sm:py-20">
@@ -68,7 +68,7 @@ export default function Intro() {
           <ol className="divide-y divide-line border-y border-line">
             {STEPS.map((s, i) => (
               <li key={s.title} className="flex items-baseline gap-6 py-5">
-                <span className="num w-6 shrink-0 text-base font-semibold text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
+                <span className="num w-6 shrink-0 text-base font-semibold text-brand-ink">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <p className="text-lg font-bold text-ink">{s.title}</p>
                   <p className="mt-1 text-base leading-7 text-muted">{s.body}</p>

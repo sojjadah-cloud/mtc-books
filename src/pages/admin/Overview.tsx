@@ -52,7 +52,7 @@ export default function AdminOverview() {
         actions={<Button variant="secondary" size="sm" className="no-print" icon={<Printer className="size-4" />} onClick={() => window.print()}>طباعة / PDF</Button>} />
 
       {o.awaiting_assignment > 0 && (
-        <Surface className="mb-10 flex flex-col gap-3 bg-gold-50/60 ring-1 ring-inset ring-gold/25 border-transparent p-6 sm:flex-row sm:items-center sm:justify-between">
+        <Surface className="mb-10 flex flex-col gap-3 bg-brand-50/60 ring-1 ring-inset ring-brand/25 border-transparent p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-base font-semibold"><span className="num">{fmtNum(o.awaiting_assignment)}</span> سجلات بانتظار إسنادها إلى محكّم</p>
             <p className="text-sm text-muted">أكملت التقييم المعرفي وهي جاهزة للتحكيم.</p>
@@ -60,7 +60,7 @@ export default function AdminOverview() {
           <ButtonLink to="/admin/submissions?status=awaiting_assignment">إسناد السجلات <ArrowLeft className="size-4" aria-hidden /></ButtonLink>
         </Surface>
       )}
-      {o.books_active === 0 && <div className="mb-10"><Notice tone="gold" title="المكتبة فارغة">ابدأ برفع الكتب المعتمدة من <Link to="/admin/library" className="underline">إدارة المكتبة</Link> ليتمكن القرّاء من البدء.</Notice></div>}
+      {o.books_active === 0 && <div className="mb-10"><Notice tone="brand" title="المكتبة فارغة">ابدأ برفع الكتب المعتمدة من <Link to="/admin/library" className="underline">إدارة المكتبة</Link> ليتمكن القرّاء من البدء.</Notice></div>}
 
       <Surface className="mb-10 p-6">
         <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
@@ -84,7 +84,7 @@ export default function AdminOverview() {
             {[
               ['معتمدة', o.approved, 'success'],
               ['قيد المعالجة', pending, 'navy'],
-              ['مطلوب تعديل', o.revision_required, 'gold'],
+              ['مطلوب تعديل', o.revision_required, 'brand'],
               ['غير معتمدة', o.rejected, 'navy'],
             ].map(([label, v]) => (
               <div key={label as string} className="flex items-center justify-between px-5 py-4 text-sm">

@@ -1,10 +1,10 @@
 import type { SubmissionStatus, BookStatus, Decision } from './types'
 
-export type Tone = 'neutral' | 'navy' | 'gold' | 'success' | 'warning' | 'danger'
+export type Tone = 'neutral' | 'navy' | 'brand' | 'success' | 'warning' | 'danger'
 
 export const SUBMISSION_STATUS: Record<SubmissionStatus, { label: string; tone: Tone }> = {
   draft: { label: 'مسودة', tone: 'neutral' },
-  submitted: { label: 'بانتظار التقييم المعرفي', tone: 'gold' },
+  submitted: { label: 'بانتظار التقييم المعرفي', tone: 'brand' },
   awaiting_assignment: { label: 'في قائمة التحكيم', tone: 'warning' },
   under_evaluation: { label: 'قيد التحكيم', tone: 'navy' },
   approved: { label: 'معتمد', tone: 'success' },
@@ -20,7 +20,7 @@ export type ReaderBookState =
 export const READER_BOOK_STATE: Record<ReaderBookState, { label: string; tone: Tone }> = {
   not_started: { label: 'لم يبدأ', tone: 'neutral' },
   in_progress: { label: 'قيد القراءة', tone: 'navy' },
-  submitted: { label: 'تم الإرسال', tone: 'gold' },
+  submitted: { label: 'تم الإرسال', tone: 'brand' },
   under_evaluation: { label: 'قيد التحكيم', tone: 'navy' },
   approved: { label: 'معتمد', tone: 'success' },
   rejected: { label: 'غير معتمد', tone: 'danger' },

@@ -204,8 +204,8 @@ export default function SubmissionEditor() {
             <h2 className="text-lg font-semibold">{STEPS[step].title}</h2>
             <span aria-live="polite" className={cx('items-center gap-2 rounded-full px-3 py-1 text-xs',
               saving || dirty || savedAt ? 'inline-flex' : 'hidden',
-              saving ? 'bg-navy-50 text-muted' : dirty ? 'bg-gold-50 text-gold-ink' : 'bg-milk text-muted')}>
-              <span className={cx('size-1.5 rounded-full', saving ? 'animate-pulse bg-subtle' : dirty ? 'bg-gold' : 'bg-gold-ink')} aria-hidden />
+              saving ? 'bg-navy-50 text-muted' : dirty ? 'bg-brand-50 text-brand-ink' : 'bg-mist text-muted')}>
+              <span className={cx('size-1.5 rounded-full', saving ? 'animate-pulse bg-subtle' : dirty ? 'bg-brand' : 'bg-brand-ink')} aria-hidden />
               {saving ? 'جارٍ الحفظ…' : dirty ? 'تغييرات غير محفوظة' : savedAt ? `محفوظ · ${fmtDateTime(savedAt)}` : ''}
             </span>
           </div>
@@ -252,12 +252,12 @@ export default function SubmissionEditor() {
                     }} />
                 </Field>
                 <div className="h-1 overflow-hidden rounded-full bg-line" aria-hidden>
-                  <div className={cx('h-full rounded-full transition-[width] duration-300 ease-(--ease-out)', len >= f.min ? 'bg-gold' : 'bg-navy/40')}
+                  <div className={cx('h-full rounded-full transition-[width] duration-300 ease-(--ease-out)', len >= f.min ? 'bg-brand' : 'bg-navy/40')}
                     style={{ width: `${Math.min(100, (len / f.min) * 100)}%` }} />
                 </div>
-                <details className="group rounded-md bg-milk px-4 py-2 text-sm">
+                <details className="group rounded-md bg-mist px-4 py-2 text-sm">
                   <summary className="flex cursor-pointer list-none items-center gap-2 text-muted hover:text-ink">
-                    <Lightbulb className="size-4 text-gold-ink" aria-hidden /> أسئلة تساعدك على الكتابة
+                    <Lightbulb className="size-4 text-brand-ink" aria-hidden /> أسئلة تساعدك على الكتابة
                   </summary>
                   <ul className="mt-2 space-y-1 text-ink/85">
                     {guide.prompts.map((p) => <li key={p}>• {p}</li>)}

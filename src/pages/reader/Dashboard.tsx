@@ -84,9 +84,9 @@ export default function ReaderDashboard() {
             to: revision[0] ? `/app/passport/${revision[0].id}` : '/app/passport', cta: revision[0] ? 'مراجعة الملاحظات' : 'متابعة الحالة' },
         ]} />
       ) : next && (
-        <Surface className="mb-10 flex flex-col gap-4 bg-gold-50/60 ring-1 ring-inset ring-gold/25 border-transparent p-6 sm:flex-row sm:items-center sm:justify-between">
+        <Surface className="mb-10 flex flex-col gap-4 bg-brand-50/60 ring-1 ring-inset ring-brand/25 border-transparent p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-medium text-gold-ink">الخطوة التالية المقترحة</p>
+            <p className="text-xs font-medium text-brand-ink">الخطوة التالية المقترحة</p>
             <p className="mt-1 text-base font-semibold">{next.title}</p>
             <p className="mt-0.5 text-sm text-muted">{next.body}</p>
           </div>
@@ -106,7 +106,7 @@ export default function ReaderDashboard() {
             <span className="font-medium">التقدّم العام في المكتبة</span>
             <span className="num text-muted">{fmtNum(approved.length)} / {fmtNum(allBooks.length)} · {overall}%</span>
           </div>
-          <Progress value={overall} label="التقدّم العام" tone="gold" />
+          <Progress value={overall} label="التقدّم العام" tone="brand" />
         </div>
       </Surface>
 
@@ -175,12 +175,12 @@ function FirstSteps({ steps }: { steps: { title: string; body: string; done: boo
           return (
             <li key={st.title} aria-current={isCurrent ? 'step' : undefined}
               className={cx('flex flex-col rounded-lg p-4 ring-1 ring-inset',
-                isCurrent ? 'bg-gold-50 ring-gold/40' : st.done ? 'bg-milk ring-line' : 'bg-white ring-line')}>
+                isCurrent ? 'bg-brand-50 ring-brand/40' : st.done ? 'bg-mist ring-line' : 'bg-white ring-line')}>
               <span className={cx('grid size-8 place-items-center rounded-full text-sm font-bold',
-                st.done ? 'bg-gold text-navy-deep' : isCurrent ? 'bg-navy text-white' : 'bg-navy-50 text-muted')}>
+                st.done ? 'bg-brand text-white' : isCurrent ? 'bg-navy text-white' : 'bg-navy-50 text-muted')}>
                 {st.done ? <Check className="size-4" aria-label="مكتملة" /> : <span className="num">{i + 1}</span>}
               </span>
-              <p className={cx('mt-4 text-base font-bold', st.done && 'text-muted line-through decoration-gold/60')}>{st.title}</p>
+              <p className={cx('mt-4 text-base font-bold', st.done && 'text-muted line-through decoration-brand/60')}>{st.title}</p>
               <p className="mt-1 flex-1 text-sm text-muted">{st.body}</p>
               {isCurrent && (
                 <ButtonLink to={st.to} size="sm" className="mt-4 self-start">{st.cta} <ArrowLeft className="size-4" aria-hidden /></ButtonLink>
